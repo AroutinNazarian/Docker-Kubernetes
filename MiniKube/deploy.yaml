@@ -1,0 +1,27 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: flaskserver-deploy
+  labels:
+    app: flaskserver
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: flaskserver
+  template:
+    metadata:
+      labels:
+        app: flaskserver
+    spec:
+      containers:
+        - name: funny_swartz
+          image: aroutttin/flaskserver
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8080
+          envFrom:
+            - configMapRef:
+                name: config
+

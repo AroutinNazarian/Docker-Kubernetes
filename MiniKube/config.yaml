@@ -1,0 +1,8 @@
+apiversion: v1
+data:
+  coin_name: bitcoin
+  port: "8080"
+  expire_time: "300"
+
+kind: ConfigMap
+
