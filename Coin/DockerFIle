@@ -1,0 +1,20 @@
+FROM python:3.12.0a3-alpine3.17
+
+WORKDIR . 
+
+COPY requirements.txt .
+
+RUN pip install -r requirements.txt 
+
+COPY . . 
+
+ENV coin_name  bitcoin
+ENV expire_time  300
+ENV port 8080
+
+CMD python main.py
+
+
+
+
+
